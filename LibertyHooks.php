@@ -14,18 +14,6 @@ class LibertyHooks {
 	}
 
 	/**
-	 * Fetch the native Userlogin CSRF token on demand through the same-origin API.
-	 * Do not put session-specific tokens into cached page HTML.
-	 * @param array &$salts
-	 */
-	public static function onApiQueryTokensRegisterTypes( &$salts ) {
-		if ( self::hasKKuTuLogin() ) {
-			// AuthManagerSpecialPage::getToken() on Special:Userlogin.
-			$salts['libertyuserlogin'] = [ 'AuthManagerSpecialPage:Userlogin' ];
-		}
-	}
-
-	/**
 	 * @since 1.17.0
 	 * @param OutputPage $out
 	 * @param Skin $sk

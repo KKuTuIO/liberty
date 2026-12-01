@@ -222,3 +222,53 @@
 		margin-top: 0;
 	}
 }
+
+/* MediaWiki's link and collapsible controls must not inherit Bootstrap Reboot
+ * or the legacy green form-button theme. Keep core's alignment, brackets,
+ * hidden states and native makeCollapsible event handlers. */
+.Liberty .mw-collapsible-toggle-default,
+.Liberty .mw-collapsible-toggle-default:hover,
+.Liberty .mw-collapsible-toggle-default:focus {
+	appearance: none;
+	background: none;
+	box-shadow: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	color: inherit;
+	white-space: normal;
+	cursor: pointer;
+}
+
+.Liberty .mw-collapsible-toggle-default .mw-collapsible-text {
+	color: #337ab7;
+	text-decoration: none;
+}
+
+.Liberty .mw-collapsible-toggle-default:hover .mw-collapsible-text,
+.Liberty .mw-collapsible-toggle-default:focus-visible .mw-collapsible-text {
+	text-decoration: underline;
+}
+
+.Liberty .mw-collapsible-toggle-default:focus-visible {
+	outline: 2px solid #36c;
+	outline-offset: 2px;
+}
+
+.Liberty .nav-wrapper a,
+.Liberty .content-tools a,
+.Liberty .live-recent a,
+.Liberty .login-modal a.btn {
+	text-decoration: none;
+}
+
+html.skin-underline-clientpref-always .Liberty .mw-parser-output a:not(.btn),
+html.skin-underline-clientpref-always .Liberty .mw-collapsible-toggle-default .mw-collapsible-text {
+	text-decoration: underline;
+}
+
+html.skin-underline-clientpref-never .Liberty .mw-parser-output a:not(.btn),
+html.skin-underline-clientpref-never .Liberty .mw-collapsible-toggle-default .mw-collapsible-text {
+	text-decoration: none;
+}

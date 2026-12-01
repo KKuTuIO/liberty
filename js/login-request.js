@@ -30,6 +30,8 @@ $( function () {
 
 	// Submit to Special:UserLogin, not action=clientlogin: the native continuation
 	// must handle OIDC redirects, nickname selection and any secondary auth steps.
+	// SpecialUserLogin::getToken() uses getToken( '', 'login' ), exactly
+	// the same token as action=query&meta=tokens&type=login.
 	$oidc.on( 'click', function ( e ) {
 		if ( e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ) {
 			return;
@@ -48,9 +50,9 @@ $( function () {
 		api.post( {
 			action: 'query',
 			meta: 'tokens',
-			type: 'libertyuserlogin'
+			type: 'login'
 		} ).then( function ( result ) {
-			var token = result.query && result.query.tokens && result.query.tokens.libertyuserlogintoken;
+			var token = result.query && result.query.tokens && result.query.tokens.logintoken;
 			if ( typeof token !== 'string' || !token ) {
 				nativeLogin();
 				return;

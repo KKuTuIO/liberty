@@ -9,7 +9,7 @@
 	"namemsg": "skinname-liberty",
 	"license-name": "GPL-3.0-or-later",
 	"type": "skin",
-	"version": "1.14.0",
+	"version": "1.14.1",
 	"requires": {
 		"MediaWiki": ">= 1.39.0"
 	},
@@ -180,7 +180,6 @@
 	},
 	"Hooks": {
 		"GetPreferences": "LibertyHooks::onGetPreferences",
-		"ApiQueryTokensRegisterTypes": "LibertyHooks::onApiQueryTokensRegisterTypes",
 		"OutputPageBodyAttributes": "LibertyHooks::onOutputPageBodyAttributes"
 	},
 	"manifest_version": 1

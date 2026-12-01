@@ -274,7 +274,8 @@ input:not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type=
 
 input[type="button"]:not(.btn):not(.cdx-button):not(.oo-ui-inputWidget-input),
 input[type="submit"]:not(.btn):not(.cdx-button):not(.oo-ui-inputWidget-input),
-button:not(.btn):not(.btn-close):not(.cdx-button):not(.oo-ui-buttonElement-button) {
+button[type="submit"]:not([class]),
+button[type="button"]:not([class]) {
 	box-shadow: none;
 	display: inline-block;
 	padding: 0.2rem 1rem;
@@ -293,7 +294,8 @@ button:not(.btn):not(.btn-close):not(.cdx-button):not(.oo-ui-buttonElement-butto
 
 input[type="button"]:not(.btn):not(.cdx-button):not(.oo-ui-inputWidget-input):hover,
 input[type="submit"]:not(.btn):not(.cdx-button):not(.oo-ui-inputWidget-input):hover,
-button:not(.btn):not(.btn-close):not(.cdx-button):not(.oo-ui-buttonElement-button):hover {
+button[type="submit"]:not([class]):hover,
+button[type="button"]:not([class]):hover {
 	background-color: #449d44;
 }
 
