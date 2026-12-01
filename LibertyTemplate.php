@@ -334,7 +334,7 @@ class LibertyTemplate extends BaseTemplate {
 					?>">
 					<span class="fa fa-sign-out"></span></a>
 			<?php } else { ?>
-				<a href="#" class="none-outline" data-toggle="modal" data-target="#login-modal">
+				<a href="<?php echo htmlspecialchars( SpecialPage::getTitleFor( 'Userlogin' )->getLocalURL( $this->loginReturnParams() ), ENT_QUOTES ); ?>" class="none-outline" data-toggle="modal" data-target="#login-modal">
 					<span class="fa fa-sign-in"></span>
 				</a>
 			<?php } ?>
@@ -343,75 +343,86 @@ class LibertyTemplate extends BaseTemplate {
 	}
 
 	/**
-	 * Login model function, build login menu model.
+	 * Return to the article that opened the dialog, not to a special-page action.
+	 * @return array
+	 */
+	private function loginReturnParams(): array {
+		$title = $this->getSkin()->getTitle();
+		return $title->isSpecialPage() ? [] : [ 'returnto' => $title->getPrefixedDBkey() ];
+	}
+
+	/**
+	 * Render the login dialog. Keep the local form as a fallback.
 	 */
 	protected function loginModal() {
 		$skin = $this->getSkin();
-		$title = $skin->getTitle();
-		$linkRenderer = MediaWikiServices::getInstance()->getLinkRenderer();
-
-		// Probably no point in rendering a login window for the users who are
-		// already logged in?
 		if ( $skin->getUser()->isRegistered() ) {
 			return;
 		}
+		$linkRenderer = MediaWikiServices::getInstance()->getLinkRenderer();
+		$oidcEnabled = LibertyHooks::hasKKuTuLogin();
+		$returnParams = $this->loginReturnParams();
+		$loginTitle = SpecialPage::getTitleFor( 'Userlogin' );
+		$loginUrl = $loginTitle->getLocalURL( $returnParams );
 
-		// Turn off Continuous Integration warnings about "too long" lines which are
-		// perfectly acceptable in this particular context
 		// @codingStandardsIgnoreStart
 	?>
 		<div class="modal fade login-modal" id="login-modal" tabindex="-1" role="dialog" aria-labelledby="login-modalLabel" aria-hidden="true">
 			<div class="modal-dialog modal-sm" role="document">
 				<div class="modal-content">
 					<div class="modal-header">
-						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<button type="button" class="close" data-dismiss="modal" aria-label="<?php echo $skin->msg( 'close' )->escaped() ?>">
 							<span aria-hidden="true">&times;</span>
 						</button>
-						<h4 class="modal-title"><?php echo $skin->msg( 'liberty-login' )->escaped() ?></h4>
+						<h4 id="login-modalLabel" class="modal-title"><?php echo $skin->msg( 'liberty-login-title' )->params( $skin->getConfig()->get( 'Sitename' ) )->escaped() ?></h4>
 					</div>
 					<div class="modal-body">
-						<div id="modal-login-alert" class="alert alert-hidden alert-danger" role="alert">
-						</div>
-						<form id="modal-loginform" name="userlogin" class="modal-loginform" method="post">
-							<input class="loginText form-control" id="wpName1" tabindex="1" placeholder="<?php echo $skin->msg( 'userlogin-yourname-ph' )->escaped() ?>" value="" name="lgname">
-							<label for="inputPassword" class="sr-only"><?php echo $skin->msg( 'userlogin-yourpassword' )->escaped() ?></label>
-							<input class="loginPassword form-control" id="wpPassword1" tabindex="2" placeholder="<?php echo $skin->msg( 'userlogin-yourpassword-ph' )->escaped() ?>" type="password" name="lgpassword">
+						<?php if ( $oidcEnabled ) { ?>
+							<a id="liberty-oidc-login" class="btn btn-primary btn-block liberty-oidc-login" href="<?php echo htmlspecialchars( $loginUrl, ENT_QUOTES ); ?>"><?php echo $skin->msg( 'liberty-oidc-login' )->escaped() ?></a>
+							<details class="liberty-legacy-login">
+								<summary><?php echo $skin->msg( 'liberty-legacy-login' )->escaped() ?></summary>
+						<?php } ?>
+						<div id="modal-login-alert" class="alert alert-hidden alert-danger" role="alert"></div>
+						<form id="modal-loginform" name="libertyModalLogin" class="modal-loginform" method="post" action="<?php echo htmlspecialchars( $loginUrl, ENT_QUOTES ); ?>">
+							<label for="liberty-login-username"><?php echo $skin->msg( 'userlogin-yourname' )->escaped() ?></label>
+							<input class="loginText form-control" id="liberty-login-username" placeholder="<?php echo $skin->msg( 'userlogin-yourname-ph' )->escaped() ?>" name="wpName" autocomplete="username" required>
+							<label for="liberty-login-password"><?php echo $skin->msg( 'userlogin-yourpassword' )->escaped() ?></label>
+							<input class="loginPassword form-control" id="liberty-login-password" placeholder="<?php echo $skin->msg( 'userlogin-yourpassword-ph' )->escaped() ?>" type="password" name="wpPassword" autocomplete="current-password" required>
 							<div class="modal-checkbox">
-								<input name="lgremember" type="checkbox" value="1" id="lgremember" tabindex="3">
-								<label for="lgremember"><?php echo $skin->msg( 'liberty-remember' )->escaped() ?></label>
+								<input name="wpRemember" type="checkbox" value="1" id="liberty-login-remember">
+								<label for="liberty-login-remember"><?php echo $skin->msg( 'liberty-remember' )->escaped() ?></label>
 							</div>
-							<input class="btn btn-success btn-block" type="submit" value="<?php echo $skin->msg( 'liberty-login-btn' )->escaped() ?>" tabindex="4">
-							<?php echo $linkRenderer->makeKnownLink(
-								SpecialPage::getTitleFor( 'Userlogin' ),
-								$skin->msg( 'userlogin-joinproject' ),
-								[
-									'class' => 'btn btn-primary btn-block',
-									'tabindex' => 5,
-									'type' => 'submit'
-								],
-								[
-									'type' => 'signup',
-									'returnto' => $title
-								]
-							); ?>
-							<?php echo $linkRenderer->makeKnownLink(
-								SpecialPage::getTitleFor( 'PasswordReset' ),
-								$skin->msg( 'liberty-forgot-pw' )->plain()
-							); ?>
-							<br>
-							<?php echo $linkRenderer->makeKnownLink(
-								SpecialPage::getTitleFor( 'Userlogin' ),
-								$skin->msg( 'liberty-login-alter' )->plain()
-							); ?>
-							<input type="hidden" name="action" value="login" />
-							<input type="hidden" name="format" value="json" />
+							<input class="btn btn-block <?php echo $oidcEnabled ? 'liberty-legacy-submit' : 'btn-success'; ?>" type="submit" value="<?php echo $skin->msg( 'liberty-login-btn' )->escaped() ?>">
+							<?php if ( $skin->getAuthority()->isAllowed( 'createaccount' ) ) {
+								echo $linkRenderer->makeKnownLink(
+									SpecialPage::getTitleFor( 'CreateAccount' ),
+									$skin->msg( 'userlogin-joinproject' ),
+									[ 'class' => 'btn btn-primary btn-block' ],
+									$returnParams
+								);
+							} ?>
+							<div class="text-center">
+								<?php echo $linkRenderer->makeKnownLink(
+									SpecialPage::getTitleFor( 'PasswordReset' ),
+									$skin->msg( 'liberty-forgot-pw' )->plain()
+								); ?>
+								<br>
+								<?php echo $linkRenderer->makeKnownLink(
+									$loginTitle,
+									$skin->msg( 'liberty-login-alter' )->plain(),
+									[],
+									$returnParams
+								); ?>
+							</div>
 						</form>
+						<?php if ( $oidcEnabled ) { ?>
+							</details>
+						<?php } ?>
 					</div>
 				</div>
 			</div>
 		</div>
 	<?php
-		// Turn Continuous Integration stuff back on
 		// @codingStandardsIgnoreEnd
 	}
 

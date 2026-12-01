@@ -706,6 +706,58 @@ strike {
 .Liberty .login-modal .modal-footer {
 	display: none;
 }
+/* OIDC is the primary login method, with a native disclosure for old accounts. */
+.Liberty .login-modal .liberty-oidc-login {
+	min-height: 44px;
+	padding: 0.65rem 0.8rem;
+	white-space: normal;
+	color: #fff;
+	background-color: #36c;
+	border-color: #36c;
+	font-weight: 600;
+}
+
+.Liberty .login-modal .liberty-oidc-login:hover,
+.Liberty .login-modal .liberty-oidc-login:focus {
+	color: #fff;
+	background-color: #2a4b8d;
+	border-color: #2a4b8d;
+}
+
+.Liberty .login-modal .liberty-oidc-login[aria-busy="true"] {
+	opacity: 0.7;
+	cursor: progress;
+}
+
+.Liberty .login-modal .liberty-legacy-login > summary {
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 auto;
+	padding: 0.35rem 0;
+	font-size: 0.875em;
+	font-weight: normal;
+	color: var(--color-progressive, #36c);
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.Liberty .login-modal .liberty-legacy-login > summary:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.Liberty .login-modal .liberty-legacy-login[open] .modal-loginform {
+	margin-top: 0.75rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid #a2a9b1;
+}
+
+.Liberty .login-modal .liberty-legacy-submit {
+	color: inherit;
+	background-color: transparent;
+	border-color: #a2a9b1;
+}
+
 /* Login modal End */
 
 /* scroll button */

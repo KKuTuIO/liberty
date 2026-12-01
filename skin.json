@@ -142,7 +142,8 @@
 		},
 		"skins.liberty.loginjs": {
 			"scripts": "js/login-request.js",
-			"dependencies": "mediawiki.util"
+			"dependencies": [ "mediawiki.util", "mediawiki.api" ],
+			"messages": [ "liberty-login-error" ]
 		}
 	},
 	"ResourceFileModulePaths": {
@@ -164,6 +165,7 @@
 	},
 	"Hooks": {
 		"GetPreferences": "LibertyHooks::onGetPreferences",
+		"ApiQueryTokensRegisterTypes": "LibertyHooks::onApiQueryTokensRegisterTypes",
 		"OutputPageBodyAttributes": "LibertyHooks::onOutputPageBodyAttributes"
 	},
 	"manifest_version": 1

@@ -3,6 +3,29 @@
 //phpcs:ignore
 class LibertyHooks {
 	/**
+	 * Show the OIDC action only when the matching extension is configured.
+	 * @return bool
+	 */
+	public static function hasKKuTuLogin(): bool {
+		$config = MediaWiki\MediaWikiServices::getInstance()->getMainConfig();
+		return $config->has( 'KKuTuIOOIDCClientSecret' ) &&
+			$config->get( 'KKuTuIOOIDCClientSecret' ) !== '' &&
+			MediaWiki\Registration\ExtensionRegistry::getInstance()->isLoaded( 'KKuTuIOAccountLink' );
+	}
+
+	/**
+	 * Fetch the native Userlogin CSRF token on demand through the same-origin API.
+	 * Do not put session-specific tokens into cached page HTML.
+	 * @param array &$salts
+	 */
+	public static function onApiQueryTokensRegisterTypes( &$salts ) {
+		if ( self::hasKKuTuLogin() ) {
+			// AuthManagerSpecialPage::getToken() on Special:Userlogin.
+			$salts['libertyuserlogin'] = [ 'AuthManagerSpecialPage:Userlogin' ];
+		}
+	}
+
+	/**
 	 * @since 1.17.0
 	 * @param OutputPage $out
 	 * @param Skin $sk
