@@ -923,6 +923,10 @@ class LibertyTemplate extends BaseTemplate {
 
 		foreach ( $lines as $line ) {
 			$line = rtrim( $line, "\r" );
+			if ( $line === '' ) {
+				// Line is empty
+				continue;
+			}
 			if ( $line[0] !== '*' ) {
 				// Line does not start with '*'
 				continue;

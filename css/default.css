@@ -1,3 +1,18 @@
+/* [S] Override */
+.Liberty .content-wrapper .liberty-sidebar .right-ads {
+	top: 29rem !important;
+}
+.Liberty .nav-wrapper .navbar .navbar-brand {
+	width: 8.4rem !important;
+}
+.Liberty .oo-ui-icon-tray, .mw-ui-icon-tray:before {
+	background-color: #fff !important;
+}
+.mw-special-CreateAccount .mw-ui-container .mw-htmlform {
+    width: 100%;
+}
+/* [E] Override */
+
 /* Main Color #4188f1 */
 /* Border Color #e1e8ed */
 
