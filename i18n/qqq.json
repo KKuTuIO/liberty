@@ -30,5 +30,9 @@
 	"liberty-layout-select-1500": "Layout size.",
 	"liberty-layout-select-1600": "Layout size.",
 	"liberty.css": "{{related/css}}",
-	"liberty-pref-fonts-helplabel": "{{Identical|Help}}"
+	"liberty-pref-fonts-helplabel": "{{Identical|Help}}",
+	"liberty-login-title": "Title of the login dialog. $1 is the site name.",
+	"liberty-oidc-login": "Primary button that starts KKuTuIO OpenID Connect login.",
+	"liberty-legacy-login": "Disclosure label for the existing-account username and password form.",
+	"liberty-login-error": "Fallback message for a failed login request."
 }

@@ -69,5 +69,9 @@
 	"right-blockads-header": "Can remove header ads on Liberty skin.",
 	"right-blockads-right": "Can remove right ads on Liberty skin.",
 	"right-blockads-belowarticle": "Can remove below article ads on Liberty skin.",
-	"right-blockads-bottom": "Can remove bottom ads on Liberty skin."
+	"right-blockads-bottom": "Can remove bottom ads on Liberty skin.",
+	"liberty-login-title": "Log in to $1",
+	"liberty-oidc-login": "Log in with a KKuTuIO account",
+	"liberty-legacy-login": "Log in with an existing account",
+	"liberty-login-error": "Login failed. Please try again."
 }

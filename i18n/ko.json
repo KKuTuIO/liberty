@@ -77,5 +77,9 @@
 	"right-blockads-header": "리버티 스킨에서 헤더 광고를 제거할 수 있음.",
 	"right-blockads-right": "리버티 스킨에서 우측 광고를 제거할 수 있음.",
 	"right-blockads-belowarticle": "리버티 스킨에서 글 하단 광고를 제거할 수 있음.",
-	"right-blockads-bottom": "리버티 스킨에서 하단 광고를 제거할 수 있음."
+	"right-blockads-bottom": "리버티 스킨에서 하단 광고를 제거할 수 있음.",
+	"liberty-login-title": "$1 로그인",
+	"liberty-oidc-login": "끄투리오 계정으로 로그인",
+	"liberty-legacy-login": "기존 계정으로 로그인",
+	"liberty-login-error": "로그인에 실패했습니다. 다시 시도해 주세요."
 }
