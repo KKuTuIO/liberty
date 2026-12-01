@@ -21,7 +21,9 @@ $( function () {
 
 	/* Modal Focus */
 	$( '#login-modal' ).on( 'shown.bs.modal', function () {
-		$( '#wpName1' ).focus();
+		var $modal = $( this );
+		var $oidc = $modal.find( '#liberty-oidc-login' );
+		( $oidc.length ? $oidc : $modal.find( '#liberty-login-username' ) ).focus();
 	} );
 	/* Modal Focus End */
 } );

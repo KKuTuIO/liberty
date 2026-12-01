@@ -334,7 +334,7 @@ class LibertyTemplate extends BaseTemplate {
 					?>">
 					<span class="fa fa-sign-out"></span></a>
 			<?php } else { ?>
-				<a href="<?php echo htmlspecialchars( SpecialPage::getTitleFor( 'Userlogin' )->getLocalURL( $this->loginReturnParams() ), ENT_QUOTES ); ?>" class="none-outline" data-toggle="modal" data-target="#login-modal">
+				<a href="#login-modal" class="none-outline" data-toggle="modal" data-target="#login-modal" data-remote="false" aria-label="<?php echo $skin->msg( 'liberty-login' )->escaped(); ?>">
 					<span class="fa fa-sign-in"></span>
 				</a>
 			<?php } ?>
