@@ -248,9 +248,9 @@ html .suggestions-result-current {
 /* Left ToC End */
 
 /* Input */
-/* The OOUI selector is a horrible hack for the new Recent Changes Filters in MW 1.32+ */
-select,
-input:not([type="button"]):not([type="checkbox"]):not([type="submit"]):not([class="oo-ui-inputWidget-input"]) {
+/* Leave Bootstrap, Codex and OOUI controls to their own styles. */
+select:not(.form-select):not(.oo-ui-inputWidget-input):not(.cdx-select__select),
+input:not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not(.form-control):not(.form-check-input):not(.oo-ui-inputWidget-input):not(.cdx-text-input__input) {
 	display: inline-block;
 	padding: 0.2rem 0.4rem;
 	font-size: 1rem;
@@ -266,15 +266,15 @@ html input.oo-ui-inputWidget-input[type="search"] {
 	padding-left: 2.5em !important;
 }
 
-select:focus,
-input:not([type="button"]):not([type="checkbox"]):not([type="submit"]):focus {
+select:not(.form-select):not(.oo-ui-inputWidget-input):not(.cdx-select__select):focus,
+input:not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not(.form-control):not(.form-check-input):not(.oo-ui-inputWidget-input):not(.cdx-text-input__input):focus {
 	border-color: #66afe9;
 	outline: 0;
 }
 
-input[type="button"],
-input[type="submit"],
-button {
+input[type="button"]:not(.btn):not(.cdx-button):not(.oo-ui-inputWidget-input),
+input[type="submit"]:not(.btn):not(.cdx-button):not(.oo-ui-inputWidget-input),
+button:not(.btn):not(.btn-close):not(.cdx-button):not(.oo-ui-buttonElement-button) {
 	box-shadow: none;
 	display: inline-block;
 	padding: 0.2rem 1rem;
@@ -291,9 +291,9 @@ button {
 	background-color: #5cb85c;
 }
 
-input[type="button"]:hover,
-input[type="submit"]:hover,
-button:hover {
+input[type="button"]:not(.btn):not(.cdx-button):not(.oo-ui-inputWidget-input):hover,
+input[type="submit"]:not(.btn):not(.cdx-button):not(.oo-ui-inputWidget-input):hover,
+button:not(.btn):not(.btn-close):not(.cdx-button):not(.oo-ui-buttonElement-button):hover {
 	background-color: #449d44;
 }
 

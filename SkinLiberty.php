@@ -261,6 +261,21 @@ class SkinLiberty extends SkinTemplate {
 
 		.btn-secondary { background: transparent; color: #DDD; }
 
+		.Liberty .login-modal {
+			--bs-modal-bg: #1F2023;
+			--bs-modal-color: #DDD;
+			--bs-modal-border-color: #555;
+			--bs-modal-header-border-color: #555;
+			--bs-body-bg: #1F2023;
+			--bs-body-color: #DDD;
+			--bs-border-color: #777;
+			--bs-tertiary-bg: #35363a;
+			--bs-secondary-color: #aaa;
+		}
+		.Liberty .login-modal .btn-close { filter: invert(1); }
+		.Liberty .login-modal .modal-loginform .form-control { background-color: #1F2023; color: #DDD; border-color: #777; }
+		.Liberty .login-modal .liberty-legacy-login > summary { color: #9ab8ff; }
+
 		#pagehistory li { border: 0; }
 
 		.Liberty .content-wrapper .liberty-footer, .Liberty .content-wrapper .liberty-content .liberty-content-header, .Liberty .content-wrapper .liberty-content .liberty-content-main, .Liberty .content-wrapper .liberty-sidebar .live-recent-wrapper .live-recent .live-recent-footer, .Liberty .content-wrapper .liberty-sidebar .live-recent-wrapper .live-recent .live-recent-content, .Liberty .content-wrapper .liberty-sidebar .live-recent-wrapper .live-recent .live-recent-header .nav .nav-item, .Liberty .content-wrapper .liberty-sidebar .live-recent-wrapper .live-recent .live-recent-header .nav .nav-item + .nav-item, .Liberty .content-wrapper .liberty-content .liberty-content-header .content-tools .tools-btn:hover, .Liberty .content-wrapper .liberty-content .liberty-content-header .content-tools .tools-btn:focus, .Liberty .content-wrapper .liberty-content .liberty-content-header .content-tools .tools-btn, .dropdown-menu, .dropdown-divider, .Liberty .content-wrapper .liberty-content .liberty-content-main fieldset, hr, .Liberty .content-wrapper .liberty-sidebar .live-recent-wrapper .live-recent .live-recent-content .live-recent-list li, .mw-changeslist-legend, .Liberty .content-wrapper .liberty-content .liberty-content-header .content-tools { border-color: #555; }

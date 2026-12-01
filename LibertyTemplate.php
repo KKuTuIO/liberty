@@ -48,10 +48,8 @@ class LibertyTemplate extends BaseTemplate {
 							$this->data['sitenotice'] &&
 							!$request->getCookie( 'disable-notice' )
 						) { ?>
-							<div class="alert alert-dismissible fade in alert-info liberty-notice" role="alert">
-								<button type="button" class="close" data-dismiss="alert" aria-label="Close">
-									<span aria-hidden="true">&times;</span>
-								</button>
+							<div class="alert alert-dismissible fade show alert-info liberty-notice" role="alert">
+								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 								<?php $this->html( 'sitenotice' ); ?>
 							</div>
 						<?php } ?>
@@ -179,17 +177,16 @@ class LibertyTemplate extends BaseTemplate {
 			<input type="hidden" name="title" value="<?php $this->text( 'searchtitle' ); ?>" />
 			<div class="input-group">
 				<?php echo $this->makeSearchInput( [ 'class' => 'form-control', 'id' => 'searchInput' ] ); ?>
-				<span class="input-group-btn">
+				
 					<?php
 					// @codingStandardsIgnoreStart 
 					?>
-					<button type="submit" name="go" value="<?php echo $skin->msg( 'go' )->escaped() ?>"id="searchGoButton" class="btn btn-secondary" type="button"><span class="fa fa-eye"></span></button>
-					<button type="submit" name="fulltext" value="<?php echo $skin->msg( 'searchbutton' )->escaped() ?>"id="mw-searchButton" class="btn btn-secondary" type="button">
+					<button type="submit" name="go" value="<?php echo $skin->msg( 'go' )->escaped() ?>" id="searchGoButton" class="btn btn-secondary" aria-label="<?php echo $skin->msg( 'go' )->escaped() ?>"><span class="fa fa-eye"></span></button>
+					<button type="submit" name="fulltext" value="<?php echo $skin->msg( 'searchbutton' )->escaped() ?>" id="mw-searchButton" class="btn btn-secondary" aria-label="<?php echo $skin->msg( 'searchbutton' )->escaped() ?>">
 						<span class="fa fa-search"></span></button>
 					<?php
 					// @codingStandardsIgnoreEnd
 					?>
-				</span>
 			</div>
 		</form>
 	<?php
@@ -239,10 +236,10 @@ class LibertyTemplate extends BaseTemplate {
 			?>
 				<div class="dropdown login-menu">
 					<a class="dropdown-toggle" type="button" id="login-menu" 
-						data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 						<?php echo $avatar; ?>
 					</a>
-					<div class="dropdown-menu dropdown-menu-right login-dropdown-menu" 
+					<div class="dropdown-menu dropdown-menu-end login-dropdown-menu" 
 						aria-labelledby="login-menu">
 						<?php echo $linkRenderer->makeKnownLink(
 							Title::makeTitle( NS_USER, $user->getName() ),
@@ -334,7 +331,7 @@ class LibertyTemplate extends BaseTemplate {
 					?>">
 					<span class="fa fa-sign-out"></span></a>
 			<?php } else { ?>
-				<a href="#login-modal" class="none-outline" data-toggle="modal" data-target="#login-modal" data-remote="false" aria-label="<?php echo $skin->msg( 'liberty-login' )->escaped(); ?>">
+				<a href="#login-modal" class="none-outline" data-bs-toggle="modal" data-bs-target="#login-modal" aria-label="<?php echo $skin->msg( 'liberty-login' )->escaped(); ?>">
 					<span class="fa fa-sign-in"></span>
 				</a>
 			<?php } ?>
@@ -368,17 +365,15 @@ class LibertyTemplate extends BaseTemplate {
 		// @codingStandardsIgnoreStart
 	?>
 		<div class="modal fade login-modal" id="login-modal" tabindex="-1" role="dialog" aria-labelledby="login-modalLabel" aria-hidden="true">
-			<div class="modal-dialog modal-sm" role="document">
+			<div class="modal-dialog modal-dialog-scrollable liberty-login-dialog" role="document">
 				<div class="modal-content">
 					<div class="modal-header">
-						<button type="button" class="close" data-dismiss="modal" aria-label="<?php echo $skin->msg( 'close' )->escaped() ?>">
-							<span aria-hidden="true">&times;</span>
-						</button>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo $skin->msg( 'close' )->escaped() ?>"></button>
 						<h4 id="login-modalLabel" class="modal-title"><?php echo $skin->msg( 'liberty-login-title' )->params( $skin->getConfig()->get( 'Sitename' ) )->escaped() ?></h4>
 					</div>
 					<div class="modal-body">
 						<?php if ( $oidcEnabled ) { ?>
-							<a id="liberty-oidc-login" class="btn btn-primary btn-block liberty-oidc-login" href="<?php echo htmlspecialchars( $loginUrl, ENT_QUOTES ); ?>"><?php echo $skin->msg( 'liberty-oidc-login' )->escaped() ?></a>
+							<a id="liberty-oidc-login" class="btn btn-primary w-100 liberty-oidc-login" href="<?php echo htmlspecialchars( $loginUrl, ENT_QUOTES ); ?>"><?php echo $skin->msg( 'liberty-oidc-login' )->escaped() ?></a>
 							<details class="liberty-legacy-login">
 								<summary><?php echo $skin->msg( 'liberty-legacy-login' )->escaped() ?></summary>
 						<?php } ?>
@@ -388,16 +383,16 @@ class LibertyTemplate extends BaseTemplate {
 							<input class="loginText form-control" id="liberty-login-username" placeholder="<?php echo $skin->msg( 'userlogin-yourname-ph' )->escaped() ?>" name="wpName" autocomplete="username" required>
 							<label for="liberty-login-password"><?php echo $skin->msg( 'userlogin-yourpassword' )->escaped() ?></label>
 							<input class="loginPassword form-control" id="liberty-login-password" placeholder="<?php echo $skin->msg( 'userlogin-yourpassword-ph' )->escaped() ?>" type="password" name="wpPassword" autocomplete="current-password" required>
-							<div class="modal-checkbox">
-								<input name="wpRemember" type="checkbox" value="1" id="liberty-login-remember">
-								<label for="liberty-login-remember"><?php echo $skin->msg( 'liberty-remember' )->escaped() ?></label>
+							<div class="form-check modal-checkbox">
+								<input class="form-check-input" name="wpRemember" type="checkbox" value="1" id="liberty-login-remember">
+								<label class="form-check-label" for="liberty-login-remember"><?php echo $skin->msg( 'liberty-remember' )->escaped() ?></label>
 							</div>
-							<input class="btn btn-block <?php echo $oidcEnabled ? 'liberty-legacy-submit' : 'btn-success'; ?>" type="submit" value="<?php echo $skin->msg( 'liberty-login-btn' )->escaped() ?>">
+							<input class="btn w-100 <?php echo $oidcEnabled ? 'liberty-legacy-submit' : 'btn-success'; ?>" type="submit" value="<?php echo $skin->msg( 'liberty-login-btn' )->escaped() ?>">
 							<?php if ( $skin->getAuthority()->isAllowed( 'createaccount' ) ) {
 								echo $linkRenderer->makeKnownLink(
 									SpecialPage::getTitleFor( 'CreateAccount' ),
 									$skin->msg( 'userlogin-joinproject' ),
-									[ 'class' => 'btn btn-primary btn-block' ],
+									[ 'class' => 'btn btn-primary w-100' ],
 									$returnParams
 								);
 							} ?>
@@ -473,7 +468,7 @@ class LibertyTemplate extends BaseTemplate {
 			<div class="live-recent-footer">
 				<?php echo $linkRenderer->makeKnownLink(
 					SpecialPage::getTitleFor( 'Recentchanges' ),
-					new HtmlArmor( '<span class="label label-info">' .
+					new HtmlArmor( '<span class="badge label label-info">' .
 						$skin->msg( 'liberty-view-more' )->escaped() .
 						'</span>' )
 				); ?>
@@ -572,13 +567,13 @@ class LibertyTemplate extends BaseTemplate {
 				}
 				// @codingStandardsIgnoreStart 
 					?>
-					<button type="button" class="btn btn-secondary tools-btn dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+					<button type="button" class="btn btn-secondary tools-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
 						<span class="caret"></span>
 					</button>
 					<?php
 					// @codingStandardsIgnoreEnd
 					?>
-					<div class="dropdown-menu dropdown-menu-right" role="menu">
+					<div class="dropdown-menu dropdown-menu-end" role="menu">
 						<?php
 						if ( $title->inNamespaces( NS_USER, NS_USER_TALK ) ) {
 							// "User contributions" link on user and user talk pages
@@ -777,11 +772,11 @@ class LibertyTemplate extends BaseTemplate {
 
 			echo Html::openElement( 'a', [
 				'class' => $content['classes'],
-				'data-toggle' => is_array( $content['children'] ) &&
+				'data-bs-toggle' => is_array( $content['children'] ) &&
 					count( $content['children'] ) > 1 ? 'dropdown' : '',
 				'role' => 'button',
 				'aria-haspopup' => 'true',
-				'aria-expanded' => 'true',
+				'aria-expanded' => 'false',
 				'title' => $content['title'],
 				'href' => $content['href']
 			] );
@@ -844,7 +839,7 @@ class LibertyTemplate extends BaseTemplate {
 						!empty( $child['children'] )
 					) {
 						echo Html::openElement( 'div', [
-							'class' => 'dropdown-menu dropdown-submenu',
+							'class' => 'dropdown-submenu',
 							'role' => 'menu'
 						] );
 

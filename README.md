@@ -10,6 +10,12 @@
 
 보안 취약점은 이메일 (dev(골뱅이!)librewiki.net) 로 보고해 주세요.
 
+## KKuTuIO 유지보수 버전
+
+- Bootstrap CSS/JS를 5.3.9로 통일했습니다. Popper가 포함된 로컬 bundle을 ResourceLoader로 제공하며 별도 npm 빌드는 필요하지 않습니다.
+- 기존 위키 문서나 MediaWiki:Common.js에서 Bootstrap 3/4의 `data-toggle`, `data-dismiss`, `data-target` 또는 삭제된 컴포넌트를 직접 사용한다면 Bootstrap 5 문법으로 변경해야 합니다. Liberty 자체의 모달, 드롭다운, 공지와 검색 UI는 변경했습니다.
+- 기존 글꼴, 로고, 테마 색상, MediaWiki 인증 및 광고 설정을 유지합니다.
+
 ## 설치
 
 * 미디어위키 Skins 폴더에 압축을 풀거나 git clone을 수행하세요. 압축해제된 폴더의 이름은 `Liberty` 이어야 합니다.

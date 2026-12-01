@@ -1,0 +1,224 @@
+/* Liberty layout compatibility with Bootstrap 5.3. Do not restyle wiki content. */
+.navbar-fixed-top {
+	position: fixed;
+	top: 0;
+	right: 0;
+	left: 0;
+}
+
+.Liberty .nav-wrapper .navbar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	align-items: center;
+}
+
+.Liberty .nav-wrapper .navbar .navbar-brand {
+	flex-shrink: 0;
+}
+
+.Liberty .nav-wrapper .navbar .navbar-nav {
+	flex-direction: row;
+	flex-wrap: wrap;
+	min-width: 0;
+	list-style: none;
+}
+
+.Liberty .nav-wrapper .navbar .navbar-nav .dropdown-menu {
+	position: absolute;
+}
+
+.Liberty .nav-wrapper .navbar .form-inline {
+	order: 2;
+	margin-inline-start: auto;
+	min-width: 0;
+}
+
+.Liberty .nav-wrapper .navbar .form-inline .input-group {
+	display: flex;
+	flex-wrap: nowrap;
+}
+
+.Liberty .nav-wrapper .navbar .form-inline .input-group .form-control {
+	flex: 1 1 10.8rem;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
+.Liberty .nav-wrapper .navbar .navbar-login {
+	order: 4;
+	flex-shrink: 0;
+}
+
+.Liberty .nav-wrapper #pt-notifications-alert,
+.Liberty .nav-wrapper #pt-notifications-notice {
+	order: 3;
+	top: auto;
+	flex-shrink: 0;
+}
+
+.Liberty .nav-wrapper .btn-secondary,
+.Liberty .content-tools .btn-secondary {
+	--bs-btn-color: #373a3c;
+	--bs-btn-bg: #fff;
+	--bs-btn-border-color: #ccc;
+	--bs-btn-hover-color: #373a3c;
+	--bs-btn-hover-bg: #e6e6e6;
+	--bs-btn-hover-border-color: #adadad;
+	--bs-btn-active-color: #373a3c;
+	--bs-btn-active-bg: #e6e6e6;
+	--bs-btn-active-border-color: #adadad;
+}
+
+.Liberty .content-wrapper {
+	margin-top: calc(var(--liberty-nav-height, 2.8rem) + 0.53rem);
+}
+
+.Liberty .content-wrapper > .liberty-content {
+	/* Bootstrap 5 container-fluid sets width:100%, which overlaps the floated sidebar. */
+	width: auto;
+}
+
+.Liberty .content-wrapper .liberty-content .liberty-content-header .content-tools .dropdown-menu {
+	top: auto;
+}
+
+.Liberty .dropdown-submenu {
+	display: block;
+	position: static;
+	float: none;
+	margin: 0.15rem 0;
+	padding-inline-start: 0.4rem;
+	box-shadow: none;
+}
+
+.Liberty .dropdown-submenu:not(.show) {
+	display: none;
+}
+
+/* Legacy helpers can still be present in wiki-authored templates. */
+.Liberty .btn-block {
+	display: block;
+	width: 100%;
+}
+
+.Liberty .label {
+	display: inline-block;
+	padding: 0.25em 0.5em;
+	border-radius: 0.25rem;
+	color: #fff;
+	background: #4188f1;
+}
+
+.Liberty .dropdown-menu-right {
+	right: 0;
+	left: auto;
+}
+
+/* Modal width and form sizing must not depend on MediaWiki's input reset. */
+.Liberty .login-modal .liberty-login-dialog {
+	width: calc(100% - 2rem);
+	max-width: 25rem;
+	margin: var(--bs-modal-margin) auto;
+}
+
+.Liberty .login-modal .modal-content,
+.Liberty .login-modal .modal-body,
+.Liberty .login-modal .modal-loginform,
+.Liberty .login-modal .liberty-legacy-login {
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.Liberty .login-modal .modal-header {
+	position: relative;
+	justify-content: center;
+	padding: 0.9rem 3rem;
+}
+
+.Liberty .login-modal .modal-title {
+	padding: 0;
+	overflow-wrap: anywhere;
+}
+
+.Liberty .login-modal .modal-header .btn-close {
+	position: absolute;
+	inset-inline-end: 1rem;
+	top: 50%;
+	transform: translateY(-50%);
+	margin: 0;
+}
+
+.Liberty .login-modal .modal-body {
+	padding: 1rem;
+}
+
+.Liberty .login-modal .modal-loginform > label {
+	display: block;
+	margin-bottom: 0.25rem;
+}
+
+.Liberty .login-modal .modal-loginform .form-control,
+.Liberty .login-modal .modal-loginform .btn,
+.Liberty .login-modal .liberty-oidc-login {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	min-height: 2.6rem;
+	margin-inline: 0;
+}
+
+.Liberty .login-modal .modal-checkbox .form-check-input {
+	cursor: pointer;
+}
+
+.Liberty .login-modal .modal-loginform .text-center {
+	overflow-wrap: anywhere;
+}
+
+.Liberty .login-modal .liberty-legacy-submit:hover,
+.Liberty .login-modal .liberty-legacy-submit:focus-visible {
+	border-color: #72777d;
+	background-color: var(--bs-tertiary-bg);
+}
+
+.Liberty .login-modal :focus-visible,
+.Liberty .nav-wrapper :focus-visible,
+.Liberty .content-tools :focus-visible {
+	outline: 2px solid #36c;
+	outline-offset: 2px;
+}
+
+@media screen and (max-width: 1023px) {
+	.Liberty .nav-wrapper .navbar .form-inline {
+		order: 5;
+		flex: 1 1 100%;
+		margin-inline-start: 0;
+	}
+
+	.Liberty .nav-wrapper .navbar .form-inline .input-group {
+		width: 100%;
+	}
+
+	.Liberty .nav-wrapper .navbar .form-inline .input-group .form-control {
+		flex-basis: 0;
+		width: 1%;
+	}
+
+	.Liberty .nav-wrapper .navbar .navbar-login {
+		margin-inline-start: auto;
+	}
+
+	.Liberty .content-wrapper {
+		margin-top: calc(var(--liberty-nav-height, 5.36rem) + 0.53rem);
+	}
+}
+
+@media print {
+	.Liberty .content-wrapper {
+		margin-top: 0;
+	}
+}

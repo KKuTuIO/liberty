@@ -11,19 +11,6 @@
 		padding-bottom: 0.5rem;
 	}
 
-	.Liberty .nav-wrapper .navbar .form-inline .input-group {
-		display: table;
-		width: 100%;
-	}
-
-	.Liberty .nav-wrapper .navbar .form-inline .input-group .form-control {
-		width: 100%;
-	}
-
-	.Liberty .nav-wrapper .navbar .form-inline .input-group .input-group-btn {
-		width: 1%;
-	}
-
 	.Liberty .content-wrapper {
 		margin-top: 5.89rem;
 	}
@@ -198,9 +185,4 @@
 	}
 }
 
-/* Max-width: 34rem; */
-@media screen and (max-width: 34rem) {
-	.Liberty .login-modal .modal-sm {
-		width: auto;
-	}
-}
+
